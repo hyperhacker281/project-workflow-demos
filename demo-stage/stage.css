@@ -73,5 +73,16 @@ li.done::before { content:"✓"; }
 .result { min-height:2.5rem; }
 [hidden] { display:none !important; }
 @media(max-width:900px) { .workspace { grid-template-columns:1fr; } }
-@media(max-width:540px) { .shell{ width:calc(100% - 1.5rem); }.devices{ gap:.37rem; padding:.65rem .5rem; min-height:216px; }.scene { min-height:auto; }.frame { height:145px; }.device[data-device="phone"] .frame,.device[data-device="tablet"] .frame{height:125px;} }
+@media(max-width:540px) {
+  .shell { width:calc(100% - 1.5rem); }
+  .devices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; padding:.7rem; }
+  .device[data-device="laptop"] { grid-column:1 / -1; }
+  .frame { height:150px; }
+  .device[data-device="phone"] .frame,.device[data-device="tablet"] .frame { height:139px; }
+  .screen { padding:.55rem; }
+  .screen strong { font-size:.8rem; }
+  .screen p,.chrome { font-size:.64rem; }
+  .scene { min-height:auto; }
+  .transfer { top:58%; }
+}
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:0ms !important; animation-duration:0ms !important; } }

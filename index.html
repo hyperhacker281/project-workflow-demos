@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Project Demos</title>
+<link rel="stylesheet" href="style.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header class="wrap bar"><a class="wordmark" href="./"><span aria-hidden="true">✦</span> Project Demos</a><span class="offline"><i></i> Sample data only</span></header>
+<main class="wrap">
+  <section class="intro">
+    <h1>Five projects.<br><em>Try the workflow.</em></h1>
+    <p>Try clipboard sync, a voice reminder, device pairing, municipal request review, or a patient-controlled claim. Each demo runs in your browser.</p>
+  </section>
+  <div class="tabs" role="tablist" aria-label="Project demos">
+    <button id="tab-clipvault" role="tab" aria-selected="true" aria-controls="demo" data-demo="clipvault">Clipvault</button>
+    <button id="tab-jarvis" role="tab" aria-selected="false" aria-controls="demo" tabindex="-1" data-demo="jarvis">Jarvis</button>
+    <button id="tab-devcon" role="tab" aria-selected="false" aria-controls="demo" tabindex="-1" data-demo="devcon">DevCon</button>
+    <button id="tab-mayorshield" role="tab" aria-selected="false" aria-controls="demo" tabindex="-1" data-demo="mayorshield">MayorShield</button>
+    <button id="tab-carerelay" role="tab" aria-selected="false" aria-controls="demo" tabindex="-1" data-demo="carerelay">CareRelay</button>
+  </div>
+  <section id="demo" class="demo" role="tabpanel" aria-labelledby="tab-clipvault">
+    <div class="description">
+      <h2 id="project-name"></h2>
+      <p id="project-summary"></p>
+      <ol id="steps"></ol>
+      <fieldset id="claim-scope" hidden>
+        <legend>Choose what the insurer can see</legend>
+        <label><input id="include-receipt" type="checkbox" checked> Visit receipt</label>
+        <label><input id="include-letter" type="checkbox"> Referral letter</label>
+      </fieldset>
+      <button id="play" class="play" type="button"></button>
+    </div>
+    <div class="stage">
+      <div class="stage-header"><span id="scenario"></span><span class="dots" aria-hidden="true">● ● ●</span></div>
+      <div class="display">
+        <div class="node"><div class="glyph" id="source-icon" aria-hidden="true"></div><strong id="source"></strong><small id="source-detail"></small></div>
+        <div class="link" aria-hidden="true"><div class="signal">↗</div></div>
+        <div class="node destination"><div class="glyph" id="target-icon" aria-hidden="true"></div><strong id="target"></strong><small id="target-detail"></small></div>
+      </div>
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap">Interactive simulations for Clipvault, Jarvis, DevCon, MayorShield, and CareRelay.</footer>
+</body>
+</html>

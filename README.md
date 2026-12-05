@@ -7,7 +7,7 @@ Standalone, interactive demos for five projects. Device screens, clipboard items
 | [Clipvault](https://clipvault-live-demo.vercel.app/) | Send a clipboard item, save a sample login in the illustrated vault, and share a file across Windows, Android and iPad views |
 | [Jarvis](https://jarvis-live-demo.vercel.app/) | Play a sample voice command, see a reminder or meeting caption, and open a fictional resume draft |
 | [DevCon](https://devcon-live-demo.vercel.app/) | Mirror a Windows sample screen onto phone and tablet, change the shared slide, transfer a file, and view a notification |
-| [Strážce starosty](https://mayorshield-live-demo.vercel.app/app/) | Review flagged comments, check repeated claims, preview evidence, and simulate Act 106 replies in the original CivShield interface |
+| [Strážce starosty](https://strazce-live-demo.vercel.app/app/) | Review flagged comments, check repeated claims, preview evidence, and simulate Act 106 replies in the original CivShield interface |
 | [CareRelay](https://project-demos.vercel.app/#carerelay) | Select sample documents and watch a fictional patient-controlled claim move to review |
 
 ## Make a design change

@@ -54,3 +54,7 @@ footer { margin-block: 1.3rem 2rem; color: #a4b2aa; font-size: .8rem; }
 #claim-scope legend { padding-inline: .25rem; font-size: .82rem; }
 #claim-scope label { display: flex; align-items: center; gap: .4rem; font-size: .85rem; }
 #claim-scope input { accent-color: var(--accent); }
+.standalone { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:.55rem; margin-bottom:1.55rem; }
+.standalone a { display:flex; flex-direction:column; gap:.3rem; padding:.75rem .85rem; border:1px solid #57635a; border-radius:.55rem; color:#f2f7f3; font-weight:690; text-decoration:none; background:#1b251e; }
+.standalone a:hover { border-color:#b4f574; }
+.standalone span { font-size:.78rem; font-weight:400; color:#a4b2aa; }

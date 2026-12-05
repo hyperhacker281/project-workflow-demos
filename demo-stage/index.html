@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-app="APP_SLUG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try APP_NAME in an interactive device simulation.">
+  <title>APP_NAME Interactive Demo</title>
+  ICON_TAG
+  <link rel="stylesheet" href="/stage.css">
+  <script src="/scenario.js" defer></script>
+  <script src="/stage.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <a class="brand" href="/">APP_NAME</a>
+      <a class="all" href="https://project-demos.vercel.app/">All demos</a>
+    </header>
+    <div class="intro">
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+    <div role="tablist" aria-label="Demo features" id="features" class="features"></div>
+    <section id="workspace" class="workspace" role="tabpanel">
+      <section class="scene" aria-label="Simulated devices">
+        <div class="scene-top">
+          <span id="scenario-name"></span>
+          <span class="isolated"><i></i> Simulation</span>
+        </div>
+        <div class="devices" id="devices"></div>
+        <div class="transfer" id="transfer" aria-hidden="true"><span>→</span></div>
+      </section>
+      <aside class="guide">
+        <h2 id="feature-title"></h2>
+        <p id="detail"></p>
+        <ol id="step-list"></ol>
+        <div class="controls">
+          <button type="button" class="primary" id="action"></button>
+          <button type="button" class="secondary" id="alternate" hidden></button>
+        </div>
+        <p id="result" class="result" aria-live="polite"></p>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>

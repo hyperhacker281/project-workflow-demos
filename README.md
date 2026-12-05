@@ -1,30 +1,24 @@
 # Project Demos
 
-Five interactive walkthroughs that show how the apps work using fictional records and sample devices. The browser runs each simulation without credentials, a database, or calls to real services.
+Standalone, interactive demos for five projects. Device screens, clipboard items, captions and requests use fictional examples. The demos never request screen capture, clipboard access, or a microphone, and they make no calls to the app servers.
 
-| Project | Try this workflow |
+| Project | Demo |
 | --- | --- |
-| Clipvault | Send text from a Windows clipboard to an Android inbox |
-| Jarvis | Turn a sample voice request into a reminder |
-| DevCon | Compare a pairing code, then transfer a sample file |
-| MayorShield | Triage a fictional municipal request and review a draft response |
-| CareRelay | Select which documents to include in a sample insurance claim |
+| [Clipvault](https://clipvault-live-demo.vercel.app/) | Send a clipboard item, save a sample login in the illustrated vault, and share a file across Windows, Android and iPad views |
+| [Jarvis](https://jarvis-live-demo.vercel.app/) | Play a sample voice command, see a reminder or meeting caption, and open a fictional resume draft |
+| [DevCon](https://devcon-live-demo.vercel.app/) | Mirror a Windows sample screen onto phone and tablet, change the shared slide, transfer a file, and view a notification |
+| [MayorShield](https://mayorshield-live-demo.vercel.app/) | Use the actual municipal workspace UI with local sample inbox, facts and drafts |
+| [CareRelay](https://project-demos.vercel.app/#carerelay) | Select sample documents and watch a fictional patient-controlled claim move to review |
 
-[Open the live showcase](https://project-workflow-demos.vercel.app/)
+## Make a design change
 
-## Preview on your machine
+The three device demos share the screen renderer in `demo-stage/`. Each app’s scenes live in `demos/<app>/scenario.js`. Build one and start a local preview:
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1
+node scripts/build-demo.mjs devcon
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/devcon
 ```
 
-Open [the showcase](http://127.0.0.1:8000/). Use the project tabs to move between demos. The URL fragment identifies each demo, so you can share a direct link.
+Open [the resulting local site](http://127.0.0.1:8000/). Use `clipvault` or `jarvis` in the same commands to preview another app. For the demo directory and the CareRelay claim simulation, use `node scripts/build-index.mjs` and serve `dist/index`. For MayorShield, run `npm ci` and `npm run build` inside `demos/mayorshield`.
 
-## Edit a demo
-
-- `demo.js` defines the sample inputs, actions, and messages.
-- `index.html` contains the showcase structure and controls.
-- `style.css` covers the responsive layout and animation, including reduced-motion preferences.
-- `vercel.json` restricts the site to same-origin assets and blocks outgoing connections.
-
-Deploy the repository root as a static Vercel project. Keep fixtures fictional and leave integrations, environment variables, and API routes out of the showcase.
+Keep the demo deployments static and use fictional data. The Vercel projects build separately from this repository, so changes can be reviewed in branch previews.

@@ -9,6 +9,12 @@ let active;
 let timer;
 let alternate = false;
 let complete = false;
+let position = -1;
+let paused = false;
+const pace = get("pace");
+const pauseButton = get("pause");
+const previous = get("previous");
+const advance = get("advance");
 
 get("title").textContent = config.title;
 get("subtitle").textContent = config.subtitle;
@@ -80,6 +86,8 @@ function select(index, focus = false) {
   active = config.features[index];
   complete = false;
   alternate = false;
+  position = -1;
+  paused = false;
   tabs.forEach((tab,i) => {
     tab.setAttribute("aria-selected", String(i===index));
     tab.tabIndex = i===index ? 0 : -1;
@@ -96,34 +104,59 @@ function select(index, focus = false) {
   primary.disabled=false;
   secondary.hidden=true;
   render(active.initial);
+  updatePlayback();
+}
+
+function updatePlayback() {
+  const started = position >= 0;
+  pauseButton.disabled = !started || complete || Number(pace.value) === 0;
+  pauseButton.textContent = paused ? "Resume" : "Pause";
+  previous.disabled = !started || position === 0;
+  advance.disabled = !started || complete;
+}
+
+function schedule() {
+  clearTimeout(timer);
+  if (!complete && !paused && Number(pace.value) > 0) timer = setTimeout(() => next(position + 1), Number(pace.value));
 }
 
 function next(index) {
-  const last = index===active.frames.length-1;
+  position = index;
+  complete = index === active.frames.length - 1;
   for (const [i,step] of [...get("step-list").children].entries()) {
-    step.classList.toggle("done",i<index || last);
-    if (i===index && !last) step.setAttribute("aria-current","step");
+    step.classList.toggle("done",i < index || complete);
+    if (i === index && !complete) step.setAttribute("aria-current","step");
     else step.removeAttribute("aria-current");
   }
-  complete=last;
   render(active.frames[index]);
-  if (!last) {
-    timer=setTimeout(()=>next(index+1),media.matches?120:850);
-    return;
-  }
-  primary.disabled=false;
-  primary.textContent="Replay";
-  if (active.alternate) {
-    secondary.hidden=false;
-    secondary.textContent=active.alternate.label;
-  }
+  primary.disabled = !complete;
+  if (complete) primary.textContent = "Replay";
+  secondary.hidden = !complete || !active.alternate;
+  if (!secondary.hidden) secondary.textContent = active.alternate.label;
+  updatePlayback();
+  schedule();
 }
+
 primary.addEventListener("click", () => {
-  primary.disabled=true;
-  secondary.hidden=true;
-  alternate=false;
+  paused = false;
+  alternate = false;
   next(0);
 });
+pauseButton.addEventListener("click", () => {
+  paused = !paused;
+  updatePlayback();
+  schedule();
+});
+pace.addEventListener("change", () => {
+  updatePlayback();
+  if (position >= 0) schedule();
+});
+previous.addEventListener("click", () => {
+  paused = true;
+  alternate = false;
+  next(position - 1);
+});
+advance.addEventListener("click", () => next(position + 1));
 secondary.addEventListener("click", () => {
   if (!complete || !active.alternate) return;
   alternate=!alternate;

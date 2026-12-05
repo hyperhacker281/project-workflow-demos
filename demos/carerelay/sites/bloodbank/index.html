@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Alderbrook Blood Centre</title>
+<meta content="The Alderbrook Blood Centre: what we collect and supply, who can give blood, our address and hours, and how hospitals and donors work with us. A fictional demo." name="description"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<meta content="#ffffff" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0d0a0b" media="(prefers-color-scheme: dark)" name="theme-color"/>
+
+
+
+<link href="styles.css" rel="stylesheet"/>
+
+
+
+<link href="/site-preview.css" rel="stylesheet"/><script defer="" src="/sites-data.js"></script><script defer="" src="/site-preview.js"></script></head>
+<body><nav aria-label="Demo network" class="demo-navigation"><a href="/#sites">All 11 sites</a><a href="/#walkthrough">Agent walkthrough</a><span>Sample workspace</span></nav>
+<p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="brand" href="./">
+<svg aria-hidden="true" class="brand-mark" viewbox="0 0 32 32"><path d="M16 3c5 7 9 11.5 9 17a9 9 0 0 1-18 0c0-5.5 4-10 9-17z"></path></svg>
+<span class="brand-name">Alderbrook <b>Blood Centre</b></span>
+</a>
+<div class="head-actions">
+<a class="head-link" href="/sites/hub/" id="hub-link">Patient hub</a>
+<a class="head-link staff-link" href="#site-workflow">Try the sample workflow</a>
+
+</div>
+</div>
+</header>
+<main>
+<section aria-labelledby="intro-heading" class="ops wrap">
+<div class="ops-title">
+<p class="eyebrow">Regional blood service · Alderbrook</p>
+<h1 id="intro-heading">Alderbrook Blood Centre</h1>
+<p class="lede">The regional blood service: we collect, test and supply blood to every hospital in the region.</p>
+<p class="hero-buttons">
+<a class="cta" href="/sites/hub/" id="hub-cta">Sign in with CareID at the patient hub</a>
+<a class="cta ghost staff-link" href="#site-workflow">Try the sample workflow</a>
+</p>
+</div>
+</section>
+<div class="wrap stack">
+<section aria-labelledby="about-heading" class="board" data-tab="About" id="about">
+<header class="board-head"><h2 id="about-heading">About the centre</h2></header>
+<p class="hint">We are the one blood service for Alderbrook and the towns around it. Volunteer donors give blood at our sessions; we split each donation into red cells, platelets and plasma, test it, and supply hospitals around the clock.</p>
+<dl class="facts">
+<dt>Hospital requests</dt><dd id="fact-who"></dd>
+<dt>Privacy</dt><dd id="fact-privacy"></dd>
+<dt>Giving blood</dt><dd id="fact-giving"></dd>
+</dl>
+</section>
+<section aria-labelledby="offer-heading" class="board" data-tab="What we offer" id="offer">
+<header class="board-head"><h2 id="offer-heading">What we collect and supply</h2></header>
+<ul class="offer-grid">
+<li><h3>Red cells</h3><p>For surgery, injury, anaemia and cancer care. Kept up to 42 days.</p></li>
+<li><h3>Platelets</h3><p>For patients whose blood does not clot well, such as during chemotherapy. Kept 7 days.</p></li>
+<li><h3>Plasma</h3><p>For burns, liver disease and major bleeding. Frozen and kept for a year.</p></li>
+</ul>
+<h3 class="sub">Who can give blood</h3>
+<p class="hint">In general terms: adults in good health, weighing at least 50 kg, with a gap of at least 12 weeks between whole-blood donations. A nurse checks every donor privately before each donation. Join the <a href="/sites/donors/">Donor Circle</a> to give.</p>
+<h3 class="sub">Which groups can receive which</h3>
+<p class="hint" id="fact-compat"></p>
+<div class="compat-controls">
+<div aria-label="Component to match" class="tabs" role="group">
+
+
+</div>
+<p class="hint">Pick the recipient's group, on the left, to light up who can give.</p>
+</div>
+<div class="compat-layout">
+<div class="table-scroll">
+<table class="matrix">
+<caption class="visually-hidden">Which donor groups each recipient group can receive</caption>
+<thead id="compat-head"></thead>
+<tbody id="compat-grid"></tbody>
+</table>
+</div>
+<div aria-live="polite" class="compat-detail" id="compat-detail"></div>
+</div>
+</section>
+<section aria-labelledby="visit-heading" class="board facts" data-tab="Visit us" id="visit">
+<header class="board-head"><h2 id="visit-heading">Visit us</h2></header>
+<dl>
+<dt>Address</dt><dd id="fact-address"></dd>
+<dt>Phone</dt><dd id="fact-phone"></dd>
+<dt>Hours</dt><dd><span id="fact-issue"></span> <span id="fact-donors"></span></dd>
+</dl>
+</section>
+<section aria-labelledby="care-heading" class="board" data-tab="Get blood" id="care">
+<header class="board-head"><h2 id="care-heading">How blood reaches a patient, and how to give</h2></header>
+<p class="hint">Patients and families never order blood from this page. Everything personal happens in your own patient hub, with CareID.</p>
+<ol class="care-steps">
+<li><span class="care-n">1</span><div><h3>Your doctor decides</h3><p>If you need blood, your hospital doctor asks for it. You do not need to do anything here.</p></div></li>
+<li><span class="care-n">2</span><div><h3>The hospital asks us</h3><p>The hospital reserves the right group for you using its request reference, never your name, and a courier brings it.</p></div></li>
+<li><span class="care-n">3</span><div><h3>Want to give instead?</h3><p>Join the Donor Circle. We call you when your group is needed, and only after you say yes.</p></div></li>
+</ol>
+<p class="hero-buttons">
+<a class="cta" href="/sites/hub/" id="care-cta">Sign in with CareID at the patient hub</a>
+<a class="cta ghost" href="/sites/donors/">Give blood at the Donor Circle</a>
+</p>
+</section>
+<section aria-labelledby="signin-heading" class="board signin" data-staff-hide="" data-tab="Staff sign in" id="signin">
+<header class="board-head"><h2 id="signin-heading">Staff sign in</h2></header>
+<p class="hint">For blood centre staff only. Nothing is shown until you sign in.</p>
+
+</section>
+
+
+<section aria-labelledby="assistant-heading" class="assistant board" data-tab="Ask" id="assistant">
+<h2 id="assistant-heading">Ask the Alderbrook Blood Centre</h2>
+<p class="st-intro">Ask what we collect and supply, who can give blood, and where to find us.</p>
+<div aria-label="Suggested questions" class="st-chips" hidden="" role="group">
+
+
+
+</div>
+<details class="more">
+<summary>How the assistant works</summary>
+<p>The assistant explains the centre. After staff sign in it can also read the live stock, check what a recipient can safely receive, and reserve units for registered hospital staff.</p>
+<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+</details>
+<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+
+</section>
+</div>
+<section aria-labelledby="sample-heading" class="care-example" data-site="bloodbank" id="site-workflow"></section></main>
+<footer class="wrap footer">
+<p>Part of CareRelay, an Open Agentic Web demo. Every organisation and number here is fictional.</p>
+</footer>
+</body>
+</html>
+

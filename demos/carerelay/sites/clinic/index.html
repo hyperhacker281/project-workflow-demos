@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Willow Street Family Clinic</title>
+<meta content="Willow Street Family Clinic in Alderbrook: who we are, our doctors and services, opening hours and how to get care. A fictional demo." name="description"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+<link href="styles.css" rel="stylesheet"/>
+
+
+
+<link href="/site-preview.css" rel="stylesheet"/><script defer="" src="/sites-data.js"></script><script defer="" src="/site-preview.js"></script></head>
+<body><nav aria-label="Demo network" class="demo-navigation"><a href="/#sites">All 11 sites</a><a href="/#walkthrough">Agent walkthrough</a><span>Sample workspace</span></nav>
+<p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="brand" href="./">
+<svg aria-hidden="true" class="brand-mark" viewbox="0 0 48 48">
+<circle class="mark-sun" cx="24" cy="24" r="21"></circle>
+<path class="mark-leaf" d="M24 8c7 6 10 13 8 21-1.5 6-5 9-8 11-3-2-6.5-5-8-11-2-8 1-15 8-21z"></path>
+<path class="mark-vein" d="M24 13v26M24 21l-4-3M24 27l5-4M24 33l-4-3"></path>
+</svg>
+<span class="brand-text"><span class="brand-name">Willow Street</span><span class="brand-sub">family clinic · since 1987</span></span>
+</a>
+<div class="head-actions">
+<a class="head-link" href="/sites/hub/" id="hub-link">Patient hub</a>
+<a class="head-link staff-link" href="#site-workflow">Try the sample workflow</a>
+
+</div>
+</div>
+</header>
+<main>
+<section aria-labelledby="intro-heading" class="hero">
+<div class="wrap hero-inner">
+<div class="hero-copy">
+<p class="eyebrow">Your neighbourhood GP · Alderbrook</p>
+<h1 id="intro-heading">Hello, neighbour. <span class="hl">Come on in.</span></h1>
+<p class="lede">Seven clinicians on Willow Street who look after whole families, from first jabs to blood-pressure checks.</p>
+<p class="hero-buttons">
+<a class="btn" href="/sites/hub/" id="hub-cta">Sign in with CareID at the patient hub</a>
+<a class="btn ghost staff-link" href="#site-workflow">Try the sample workflow</a>
+</p>
+</div>
+<svg aria-hidden="true" class="hero-art" viewbox="0 0 320 260">
+<ellipse class="art-ground" cx="160" cy="232" rx="150" ry="18"></ellipse>
+<path class="art-tree" d="M262 228V150"></path>
+<path class="art-willow" d="M262 70c-30 6-46 40-42 84M262 70c-12 20-16 54-10 92M262 70c12 20 16 54 10 92M262 70c30 6 46 40 42 84M262 70c-22 10-30 40-28 66M262 70c22 10 30 40 28 66"></path>
+<circle class="art-crown" cx="262" cy="80" r="30"></circle>
+<rect class="art-house" height="116" rx="10" width="148" x="58" y="112"></rect>
+<path class="art-roof" d="M44 120 132 52l88 68"></path>
+<rect class="art-door" height="64" rx="18" width="36" x="114" y="164"></rect>
+<circle class="art-knob" cx="142" cy="198" r="3"></circle>
+<rect class="art-window" height="30" rx="6" width="30" x="74" y="138"></rect>
+<rect class="art-window" height="30" rx="6" width="30" x="160" y="138"></rect>
+<path class="art-cross" d="M132 76v26M119 89h26"></path>
+<path class="art-squiggle" d="M20 40c10-8 20 8 30 0s20-8 30 0"></path>
+<path class="art-squiggle" d="M226 22c8-6 16 6 24 0s16-6 24 0"></path>
+<circle class="art-dot" cx="36" cy="200" r="5"></circle>
+<circle class="art-dot" cx="300" cy="200" r="4"></circle>
+</svg>
+</div>
+</section>
+<div class="wrap stack">
+<p class="data-note" hidden="" id="data-note" role="status"></p>
+<section aria-labelledby="about-heading" class="section" data-tab="About" id="about">
+<div class="section-head">
+<h2 id="about-heading">Meet your doctors</h2>
+<p class="hint">Six GPs, each with a special interest, and a nurse practitioner. Every appointment is 30 minutes, at the clinic, by video or by phone.</p>
+</div>
+<ul class="doctor-grid" id="doctor-list"></ul>
+</section>
+<section aria-labelledby="offer-heading" class="section" data-tab="What we offer" id="offer">
+<div class="section-head">
+<h2 id="offer-heading">What we offer</h2>
+<p class="hint">Check-ups, long-term care, children's health, vaccinations and minor procedures.</p>
+</div>
+<ul class="service-list" id="service-list"></ul>
+<div class="card pharmacies">
+<h3>Prescriptions go to your pharmacy</h3>
+<p class="hint">After a visit we send your prescription, signed, to the pharmacy you choose in the patient hub. These pharmacies take them.</p>
+<ul class="pharmacy-list" id="pharmacy-list"></ul>
+</div>
+</section>
+<section aria-labelledby="visit-heading" class="section" data-tab="Visit us" id="visit">
+<div class="section-head">
+<h2 id="visit-heading">Visit us</h2>
+</div>
+<div class="visit-grid">
+<div class="card paper-butter">
+<h3>Find and call us</h3>
+<dl class="contact">
+<dt>Address</dt><dd id="fact-address"></dd>
+<dt>Phone</dt><dd><span id="fact-phone"></span><br/><span class="hint" id="fact-phone-hours"></span></dd>
+<dt>Emergency</dt><dd id="fact-emergency"></dd>
+</dl>
+</div>
+<div class="card paper-blush" id="hours">
+<h3>Opening hours</h3>
+<table class="hours">
+<caption class="visually-hidden">Opening hours by day</caption>
+<tbody id="hours-rows"></tbody>
+</table>
+</div>
+<section aria-labelledby="after-heading" class="card paper-night" id="after-hours">
+<h3 id="after-heading">When we are closed</h3>
+<ul class="after-list" id="after-hours-list"></ul>
+<p class="hint">Nothing on this site is medical advice.</p>
+</section>
+</div>
+</section>
+<section aria-labelledby="care-heading" class="section" data-tab="Get care" id="care">
+<div class="section-head">
+<h2 id="care-heading">How to get care here</h2>
+<p class="hint">Patients never sign in on this page. Everything personal happens in your own patient hub, with CareID.</p>
+</div>
+<ol class="flow">
+<li class="card">
+<svg aria-hidden="true" class="flow-art" viewbox="0 0 120 90"><rect class="fa-fill-sage" height="76" rx="10" width="60" x="30" y="8"></rect><rect class="fa-paper" height="50" rx="4" width="44" x="38" y="18"></rect><path class="fa-line" d="M46 32h28M46 42h20M46 52h24"></path><circle class="fa-fill-butter" cx="60" cy="76" r="4"></circle></svg>
+<h3><span class="flow-n">1</span> Sign in with CareID</h3>
+<p>Open the patient hub and sign in. Your assistant there knows what you choose to share.</p>
+</li>
+<li class="card">
+<svg aria-hidden="true" class="flow-art" viewbox="0 0 120 90"><circle class="fa-fill-blush" cx="60" cy="40" r="30"></circle><circle class="fa-paper" cx="60" cy="36" r="12"></circle><path class="fa-line" d="M42 64c4-10 32-10 36 0M84 20l10-8M90 30h10"></path><path class="fa-check" d="M52 37l6 6 10-12"></path></svg>
+<h3><span class="flow-n">2</span> Pick a doctor and a time</h3>
+<p>Say what you need. The hub finds who treats it here and books a free time for you.</p>
+</li>
+<li class="card">
+<svg aria-hidden="true" class="flow-art" viewbox="0 0 120 90"><rect class="fa-fill-butter" height="52" rx="8" width="76" x="22" y="30"></rect><path class="fa-line" d="M22 44h76M34 30l8-16h36l8 16"></path><path class="fa-cross" d="M60 52v20M50 62h20"></path></svg>
+<h3><span class="flow-n">3</span> Come to your visit</h3>
+<p>Your notes, prescriptions and bills appear in your hub afterwards. Bills wait in your claim basket and you choose what to send to your insurer.</p>
+</li>
+</ol>
+<p class="hero-buttons"><a class="btn" href="/sites/hub/" id="care-cta">Sign in with CareID at the patient hub</a></p>
+<p class="privacy" id="fact-privacy"></p>
+<details class="more">
+<summary>Before your visit</summary>
+<ul class="plain-list">
+<li>Have your CareID login ready, so the hub can show your visit.</li>
+<li>List the medicines you take, with doses, and write your questions down.</li>
+<li>For a video call, find a quiet room with good light. For a phone call, keep your line free from 5 minutes before.</li>
+<li>At the clinic, arrive 5 minutes early, or tell us if you cannot come.</li>
+</ul>
+</details>
+</section>
+<section aria-labelledby="signin-heading" class="section card signin" data-staff-hide="" data-tab="Staff sign in" id="signin">
+<div class="section-head">
+<h2 id="signin-heading">Staff sign in</h2>
+<p class="hint">For clinic staff only. Nothing is shown until you sign in.</p>
+</div>
+
+
+</section>
+
+
+<section aria-labelledby="assistant-heading" class="assistant section card" data-tab="Ask" id="assistant">
+<h2 id="assistant-heading">Ask Willow Street Family Clinic</h2>
+<p class="st-intro">Ask about our doctors, free appointment slots and opening hours.</p>
+<div aria-label="Suggested questions" class="st-chips" hidden="" role="group">
+
+
+
+</div>
+<details class="more">
+<summary>How the assistant works</summary>
+<p>The assistant knows our doctors, services and opening hours, finds free appointment slots, and can ask our partner pharmacies which of them has a medicine in stock, or Clearpath Diagnostics how to prepare for a test. It cannot see anyone's records or book for you.</p>
+<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens, and the assistant asks another site only after the Care Registry has verified it.</p>
+</details>
+<p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+
+</section>
+</div>
+<section aria-labelledby="sample-heading" class="care-example" data-site="clinic" id="site-workflow"></section></main>
+<footer class="footer">
+<div class="wrap">
+<p>Willow Street Family Clinic is part of CareRelay, an Open Agentic Web demo. Every organisation, person and number here is fictional, and nothing here is medical advice.</p>
+</div>
+</footer>
+</body>
+</html>
+

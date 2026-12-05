@@ -86,3 +86,6 @@ li.done::before { content:"✓"; }
   .transfer { top:58%; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition-duration:0ms !important; animation-duration:0ms !important; } }
+.playback { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; margin:.65rem 0 0; color:var(--muted); font-size:.78rem; }
+.playback select,.playback button { font:inherit; color:var(--text); background:var(--stage); border:1px solid var(--edge); border-radius:.4rem; padding:.2rem .36rem; cursor:pointer; }
+.playback button:disabled { opacity:.48; cursor:default; }

@@ -38,6 +38,13 @@
           <button type="button" class="primary" id="action"></button>
           <button type="button" class="secondary" id="alternate" hidden></button>
         </div>
+        <div class="playback" aria-label="Playback controls">
+          <label for="pace">Pace</label>
+          <select id="pace"><option value="3200">Slow</option><option value="2000">Standard</option><option value="0">Manual</option></select>
+          <button type="button" id="pause" disabled>Pause</button>
+          <button type="button" id="previous" disabled>Previous step</button>
+          <button type="button" id="advance" disabled>Next step</button>
+        </div>
         <p id="result" class="result" aria-live="polite"></p>
       </aside>
     </section>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Alderbrook Care Registry</title>
+<meta content="The trust registry of Alderbrook's care providers: verified listings, signing keys and CareID patient verification. A fictional demo." name="description"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+
+
+
+<link href="styles.css" rel="stylesheet"/>
+
+
+
+
+<link href="/site-preview.css" rel="stylesheet"/><script defer="" src="/sites-data.js"></script><script defer="" src="/site-preview.js"></script></head>
+<body><nav aria-label="Demo network" class="demo-navigation"><a href="/#sites">All 11 sites</a><a href="/#walkthrough">Agent walkthrough</a><span>Sample workspace</span></nav>
+<p class="demo-band" id="demo-note">This is a fictional demo site.</p>
+<header class="masthead">
+<div class="wrap masthead-inner">
+<a class="brand" href="./">
+<svg aria-hidden="true" class="crest" viewbox="0 0 48 48"><path class="seal-edge" d="M47.0 24.0L44.4 26.3L46.4 29.1L43.3 30.8L44.7 34.0L41.4 34.9L42.0 38.3L38.5 38.5L38.3 42.0L34.9 41.4L34.0 44.7L30.8 43.3L29.1 46.4L26.3 44.4L24.0 47.0L21.7 44.4L18.9 46.4L17.2 43.3L14.0 44.7L13.1 41.4L9.7 42.0L9.5 38.5L6.0 38.3L6.6 34.9L3.3 34.0L4.7 30.8L1.6 29.1L3.6 26.3L1.0 24.0L3.6 21.7L1.6 18.9L4.7 17.2L3.3 14.0L6.6 13.1L6.0 9.7L9.5 9.5L9.7 6.0L13.1 6.6L14.0 3.3L17.2 4.7L18.9 1.6L21.7 3.6L24.0 1.0L26.3 3.6L29.1 1.6L30.8 4.7L34.0 3.3L34.9 6.6L38.3 6.0L38.5 9.5L42.0 9.7L41.4 13.1L44.7 14.0L43.3 17.2L46.4 18.9L44.4 21.7Z"></path><circle class="seal-ring" cx="24" cy="24" r="16.5"></circle><path class="tick" d="m17 24.5 4.6 4.6L31.5 19"></path></svg>
+<span><strong>Alderbrook Care Registry</strong><small>Trust registry · CareID</small></span>
+</a>
+<div class="head-actions">
+<a class="head-link" href="/sites/hub/" id="hub-link">Patient hub</a>
+<a class="head-link staff-link" href="#site-workflow">Try the sample workflow</a>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section aria-labelledby="intro-heading" class="intro">
+<div class="intro-text">
+<p class="eyebrow">Public register · Civic Hall, Alderbrook</p>
+<h1 id="intro-heading">Alderbrook Care Registry</h1>
+<p class="lede">The public list of verified care providers in Alderbrook, and the home of CareID sign-in.</p>
+<p class="hero-buttons">
+<a class="cta" href="/sites/hub/" id="hub-cta">Sign in with CareID at the patient hub</a>
+<a class="cta ghost staff-link" href="#site-workflow">Try the sample workflow</a>
+</p>
+</div>
+</section>
+<section aria-labelledby="about-heading" class="panel facts" data-tab="About" id="about">
+<h2 id="about-heading">About the registry</h2>
+<p class="hint">Every hospital, clinic, pharmacy, laboratory and insurer in the CareRelay network is entered here under certificate, with its licence, its website and the public key it signs its messages with. Anyone, person or agent, can check a site or a signed message before trusting it.</p>
+<dl>
+<dt>What we do</dt><dd id="fact-role"></dd>
+<dt>Address</dt><dd id="fact-address"></dd>
+<dt>Phone</dt><dd id="fact-phone"></dd>
+<dt>Hours</dt><dd id="fact-hours"></dd>
+<dt>Listing</dt><dd id="fact-listing"></dd>
+<dt>Privacy</dt><dd id="fact-privacy"></dd>
+<dt>Keys</dt><dd>CareID public key: <a href=".well-known/jwks.json">/.well-known/jwks.json</a>. Provider keys: in each listing of the registry API.</dd>
+<dt>Read more</dt><dd><a href="#site-workflow">Try the sample workflow</a> · <a href="#site-workflow">Try the sample workflow</a></dd>
+</dl>
+</section>
+
+
+<div class="two-col">
+<section aria-labelledby="check-heading" class="panel check" data-tab="Check a site" id="check">
+<h2 id="check-heading">Check a site</h2>
+<p class="hint">Paste the address of a site or agent network that says it is a care provider. Only an exact match with a verified listing counts.</p>
+
+<div aria-live="polite" class="check-result" hidden="" id="check-result"></div>
+</section>
+<section aria-labelledby="verify-heading" class="panel" data-tab="Check a site" id="verify">
+<h2 id="verify-heading">Verify a signed message</h2>
+<details class="more">
+<summary>More about this</summary>
+<p class="hint">Paste a compact JWS (three dot-separated parts) and choose who claims to have signed it. The ES256 signature is checked in your browser against that provider's registered public key. Nothing is sent anywhere.</p>
+</details>
+
+<div aria-live="polite" class="check-result" hidden="" id="jws-result"></div>
+</section>
+</div>
+
+
+
+
+<section aria-labelledby="sample-heading" class="care-example" data-site="registry" id="site-workflow"></section></main>
+<footer class="wrap footer">
+<p>Part of CareRelay, an Open Agentic Web demo. Every organisation, person and number here is fictional. Agent network: <code>/alderbrook_care_registry</code>.</p>
+</footer>
+</body>
+</html>
+

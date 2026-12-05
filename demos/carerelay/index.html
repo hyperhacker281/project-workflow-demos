@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareRelay · Network Demo</title>
+  <meta name="description" content="Explore all eleven CareRelay sites and see how verified agents hand a request across the network.">
+  <link rel="stylesheet" href="/network.css">
+  <script src="/sites-data.js" defer></script>
+  <script src="/flow-data.js" defer></script>
+  <script src="/network.js" defer></script>
+</head>
+<body>
+  <header class="mast"><a href="/" class="wordmark">CareRelay</a><nav aria-label="Main"><a href="#walkthrough">Agent walkthrough</a><a href="#sites">Explore the sites</a></nav></header>
+  <main>
+    <section class="intro">
+      <h1>Follow a request<br>through CareRelay.</h1>
+      <p>Send a sample message. Watch the registry check the destination, see what the receiving agent gets, and confirm the actions that need a person’s approval.</p>
+      <div class="intro-actions"><a class="button primary" href="#walkthrough">Try the agent walkthrough</a><a class="button" href="#sites">Open all 11 sites</a></div>
+    </section>
+    <section id="walkthrough" class="walkthrough">
+      <div class="section-head"><div><h2>Agent-to-agent walkthrough</h2><p>Fictional data and simulated messages. Use the controls to read each handoff.</p></div><label>Workflow <select id="flow"></select></label></div>
+      <div class="work-grid">
+        <aside class="sequence"><ol id="step-list"></ol></aside>
+        <div class="viewer">
+          <div class="prompt"><p>Sample message</p><strong id="prompt"></strong></div>
+          <div class="wire" id="wire"><article id="sender" class="node"></article><div id="beam" class="beam" aria-hidden="true"><span>→</span></div><article id="receiver" class="node"></article></div>
+          <div class="explanation" aria-live="polite"><h3 id="step-title"></h3><p id="step-note"></p></div>
+          <details id="payload"><summary>Inspect the sample message</summary><pre id="message"></pre></details>
+          <div class="controls">
+            <button type="button" class="primary" id="play">Send sample message</button>
+            <button type="button" class="primary" id="approve" hidden></button>
+            <button type="button" id="pause" disabled>Pause</button>
+            <button type="button" id="back" disabled>Previous step</button>
+            <button type="button" id="next" disabled>Next step</button>
+            <label>Pace <select id="pace"><option value="3600">Slow</option><option value="2300">Standard</option><option value="0">Manual</option></select></label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="sites" class="directory">
+      <h2>All 11 CareRelay sites</h2>
+      <p>Open the patient hub, the registry, or an organisation to try its part of the network.</p>
+      <div id="site-cards" class="site-grid"></div>
+    </section>
+  </main>
+  <footer><a href="https://project-demos.vercel.app/">All project demos</a></footer>
+</body>
+</html>

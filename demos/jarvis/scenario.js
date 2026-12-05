@@ -2,9 +2,22 @@
   const idle=["◉","Ready for a request","Waiting in the sample session"];
   const phone=["▯","Android companion","No new actions"];
   const tablet=["▤","iPad dashboard","No new cards"];
+  function workflow(label, title, action, command, middle, result, detail, phoneResult, tabletResult) {
+    return {
+      label,title,action,path:"Sample request → Jarvis skill → result",
+      help:detail,
+      steps:["Read the sample request",middle,"Show the result"],
+      initial:{devices:[idle,phone,tablet],status:"Ready to try a sample request."},
+      frames:[
+        {devices:[["◉","Sample transcript",command,"voice"],phone,tablet],highlight:[0],status:command},
+        {devices:[["↻",middle,"Running the selected demo step"],phone,tablet],highlight:[0],send:true,status:middle+"."},
+        {devices:[["✓",result[0],result[1]],phoneResult || phone,tabletResult || tablet],highlight:[0,1,2],status:result[1]}
+      ]
+    };
+  }
   window.demoScenario = {
     app:"Jarvis", title:"Ask once. See what happens.",
-    subtitle:"Watch Jarvis turn a sample command into a reminder, translated meeting captions, or a resume draft. These scenes use fictional requests and responses.",
+    subtitle:"Watch Jarvis turn a sample command into reminders, captions, resume drafts, daily briefings, and actions across devices. The examples use fictional data.",
     devices:[["Windows laptop","laptop"],["Android phone","phone"],["iPad","tablet"]],
     features:[
       {
@@ -41,7 +54,31 @@
           {devices:[["✓","Draft ready","Open the resume workspace"],["✦","Jarvis notification","A new draft is ready"],["▤","Resume drafts","Alex Example · draft ready"]],highlight:[1,2],status:"Jarvis posts a ready notification. No download is required."}
         ],
         alternate:{label:"Open sample draft",back:"Back to draft list",frame:{devices:[["✓","Draft ready","Draft opened on iPad"],["✦","Jarvis notification","A new draft is ready"],["▤","Alex Example","Project coordinator · sample experience and skills"]],highlight:[2],status:"The iPad shows a fictional resume draft."}}
-      }
+      },
+      workflow("Daily briefing","Get a morning briefing","Play briefing request","Good morning, Jarvis.",
+        "Gather sample calendar and forecast",["Morning briefing","09:30 project review · 2 reminders · sample forecast"],
+        "Jarvis combines the day’s sample calendar, reminders, and forecast in one briefing.",
+        ["◷","Agenda","Project review · 09:30"],["▤","Daily briefing","2 reminders today"]),
+      workflow("Clipboard handoff","Send a snippet to iPad","Send the sample note","Send the meeting notes to my iPad.",
+        "Find the iPad and route via Clipvault",["Sample note sent","The iPad clipboard inbox received the sample text."],
+        "The assistant recognizes the destination and calls the configured Clipvault integration.",
+        phone,["▤","Clip received","Meeting moved to 10:30."]),
+      workflow("Email draft","Review an email before sending","Draft a sample email","Write Avery an update about the meeting.",
+        "Prepare draft for confirmation",["Draft awaiting approval","To: Avery · The review has moved to 10:30."],
+        "Jarvis shows the recipient and draft for review before any send action. This demo stops at approval.",
+        ["✉","Review draft","Check recipient and wording"],tablet),
+      workflow("Music playback","Queue music on a device","Play a sample request","Play my focus playlist on the laptop.",
+        "Select playback destination",["Sample playback","Focus playlist queued on Windows."],
+        "Jarvis matches a playlist and targets the requested device through its configured media integration.",
+        ["♪","Playback controller","Windows · Focus playlist"],["♪","Now playing","Sample focus playlist"]),
+      workflow("Saved notes","Remember and recall a note","Save a sample note","Remember that the review starts at 10:30.",
+        "Store the note locally",["Note saved","The review starts at 10:30."],
+        "The built-in note skill saves a short fact that can be recalled later.",
+        phone,["▤","Saved notes","Review time · 10:30"]),
+      workflow("Device health","Check connected devices","Run device status","Which of my devices are online?",
+        "Read sample device availability",["Device status","Windows and iPad online · Android asleep"],
+        "Jarvis summarizes the availability of its configured device companions.",
+        ["◌","Android","Asleep"],["✓","iPad","Online"])
     ]
   };
 })();

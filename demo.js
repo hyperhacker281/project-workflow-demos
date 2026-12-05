@@ -35,18 +35,6 @@ const projects = {
     complete: "field-notes.txt received",
     color: "#7edafa"
   },
-  mayorshield: {
-    name: "MayorShield",
-    summary: "Review incoming municipal requests and prepare a reply with supporting facts.",
-    scenario: "Office inbox → Draft review",
-    from: ["✉", "New request", "When will the North Park path reopen?"],
-    to: ["▤", "Review queue", "Awaiting triage"],
-    button: "Triage sample request",
-    steps: ["Open the incoming request", "Find a supporting record", "Prepare a draft for review"],
-    messages: ["The sample request entered the office inbox.", "Found a match in the fictional parks works schedule.", "Draft: North Park path reopens Monday. Source: Parks works schedule. Pending human review."],
-    complete: "Draft ready for review",
-    color: "#ffc78a"
-  },
   carerelay: {
     name: "CareRelay",
     summary: "Review items from a fictional clinic visit and choose which documents to send with a claim.",

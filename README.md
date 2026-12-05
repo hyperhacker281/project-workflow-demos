@@ -1,6 +1,6 @@
 # Project Demos
 
-Standalone, interactive demos for five projects. Device screens, clipboard items, captions and requests use fictional examples. The demos never request screen capture, clipboard access, or a microphone, and they make no calls to the app servers.
+Standalone, interactive demos for four projects. Device screens, clipboard items, captions and requests use fictional examples. The demos never request screen capture, clipboard access, or a microphone, and they make no calls to the app servers.
 
 | Project | Demo |
 | --- | --- |
